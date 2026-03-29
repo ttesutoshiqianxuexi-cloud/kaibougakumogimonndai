@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>解剖学試験対策問題</title>
+  <style>
+  :root {
+    --bg: #090b1a;
+    --bg-soft: #11162a;
+    --card: rgba(18, 24, 45, 0.78);
+    --card-strong: rgba(24, 31, 58, 0.92);
+    --glass: rgba(255, 255, 255, 0.08);
+    --text: #f7f4ff;
+    --muted: #d2c8ea;
+    --line: rgba(255,255,255,0.12);
+    --accent: #8b5cf6;
+    --accent-2: #38bdf8;
+    --accent-3: #f472b6;
+    --accent-soft: rgba(139, 92, 246, 0.18);
+    --ok: #86efac;
+    --ok-deep: #22c55e;
+    --ok-soft: rgba(34, 197, 94, 0.16);
+    --ng: #fda4af;
+    --ng-deep: #fb7185;
+    --ng-soft: rgba(244, 114, 182, 0.16);
+    --warn: #fde68a;
+    --warn-deep: #f59e0b;
+    --warn-soft: rgba(250, 204, 21, 0.16);
+    --shadow: 0 18px 40px rgba(2, 6, 23, 0.34);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Yu Gothic UI", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+    color: var(--text);
+    background:
+      radial-gradient(circle at top left, rgba(56,189,248,0.22), transparent 34%),
+      radial-gradient(circle at top right, rgba(244,114,182,0.18), transparent 30%),
+      radial-gradient(circle at bottom center, rgba(139,92,246,0.18), transparent 34%),
+      linear-gradient(180deg, #090b1a 0%, #111427 50%, #16112b 100%);
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(circle, rgba(255,255,255,0.22) 0 1px, transparent 1.4px),
+      radial-gradient(circle, rgba(255,255,255,0.10) 0 1px, transparent 1.6px);
+    background-size: 120px 120px, 180px 180px;
+    background-position: 0 0, 60px 40px;
+    opacity: 0.22;
+  }
+  .wrap {
+    position: relative;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 18px 14px 96px;
+  }
+  .hero {
+    background:
+      linear-gradient(135deg, rgba(139,92,246,0.22), rgba(56,189,248,0.14)),
+      var(--card-strong);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255,255,255,0.12);
+    box-shadow: var(--shadow);
+    border-radius: 28px;
+    padding: 26px 22px;
+    margin-bottom: 18px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 30px;
+    line-height: 1.35;
+    letter-spacing: 0.02em;
+  }
+  .sub {
+    color: var(--muted);
+    line-height: 1.8;
+    margin: 10px 0 0;
+    font-size: 15px;
+  }
+  .toolbar, .stats, .modebar {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+    padding: 16px;
+    backdrop-filter: blur(10px);
+  }
+  .span-3 { grid-column: span 3; }
+  .span-4 { grid-column: span 4; }
+  .span-6 { grid-column: span 6; }
+  .span-8 { grid-column: span 8; }
+  .span-9 { grid-column: span 9; }
+  .span-12 { grid-column: span 12; }
+  label {
+    display: block;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 6px;
+    font-weight: 700;
+  }
+  .label-spacer { display:block; height: 19px; margin-bottom: 6px; }
+  select, input[type="text"], button {
+    width: 100%;
+    border-radius: 18px;
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 16px 16px;
+    font-size: 16px;
+    color: var(--text);
+    background: rgba(255,255,255,0.08);
+    min-height: 58px;
+    outline: none;
+  }
+  select, input[type="text"] {
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+  }
+  select option {
+    color: #111827;
+  }
+  input[type="checkbox"] { transform: scale(1.15); }
+  button {
+    cursor: pointer;
+    font-weight: 800;
+    transition: transform .08s ease, box-shadow .2s ease, filter .2s ease, border-color .2s ease;
+  }
+  button:hover { box-shadow: 0 12px 24px rgba(0,0,0,0.18); filter: brightness(1.04); }
+  button:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; filter: none; }
+  button:active { transform: translateY(1px) scale(0.998); }
+  .primary {
+    background: linear-gradient(135deg, var(--accent), var(--accent-3));
+    color: white;
+    border-color: rgba(255,255,255,0.2);
+  }
+  .soft {
+    background: linear-gradient(135deg, rgba(56,189,248,0.24), rgba(139,92,246,0.22));
+    color: #f8fbff;
+    border-color: rgba(125,211,252,0.3);
+  }
+  .ok {
+    background: linear-gradient(135deg, rgba(34,197,94,0.24), rgba(56,189,248,0.18));
+    color: #ecfff4;
+    border-color: rgba(134,239,172,0.26);
+  }
+  .warn {
+    background: linear-gradient(135deg, rgba(244,114,182,0.22), rgba(250,204,21,0.18));
+    color: #fff8eb;
+    border-color: rgba(253,224,71,0.24);
+  }
+  .ghost { background: rgba(255,255,255,0.08); }
+  .stats .item {
+    text-align: center;
+    padding: 14px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.09), rgba(255,255,255,0.04));
+  }
+  .stats .num {
+    font-size: 28px;
+    font-weight: 900;
+    margin-bottom: 4px;
+  }
+  .stats .lab {
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .question-card {
+    margin-bottom: 16px;
+    overflow: hidden;
+    background: linear-gradient(180deg, rgba(24,31,58,0.92), rgba(17,22,42,0.88));
+  }
+  .q-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: start;
+    margin-bottom: 12px;
+  }
+  .badge {
+    padding: 8px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+    border: 1px solid rgba(255,255,255,0.14);
+    background: rgba(255,255,255,0.08);
+    color: #f3e8ff;
+  }
+  .q-title { font-size: 20px; margin: 0 0 8px; }
+  .q-stem { margin: 0; line-height: 1.8; color: var(--muted); }
+  .choices {
+    display: grid;
+    gap: 10px;
+    margin: 16px 0;
+  }
+  .choice {
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 20px;
+    padding: 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: rgba(255,255,255,0.06);
+    min-height: 66px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
+  }
+  .choice input { margin-top: 4px; transform: scale(1.3); accent-color: var(--accent-3); }
+  .choice div { line-height: 1.75; font-size: 16px; }
+  .choice.correct {
+    border-color: rgba(134,239,172,0.55);
+    background: linear-gradient(135deg, rgba(34,197,94,0.18), rgba(56,189,248,0.12));
+  }
+  .choice.incorrect {
+    border-color: rgba(251,113,133,0.55);
+    background: linear-gradient(135deg, rgba(244,114,182,0.18), rgba(251,113,133,0.12));
+  }
+  .choice.missed {
+    border-color: rgba(125,211,252,0.45);
+    background: linear-gradient(135deg, rgba(56,189,248,0.16), rgba(139,92,246,0.14));
+  }
+  .answer-box, .explain-box {
+    border-radius: 18px;
+    padding: 14px;
+    margin-top: 12px;
+    line-height: 1.85;
+  }
+  .answer-box {
+    background: rgba(253,224,71,0.10);
+    border: 1px solid rgba(253,224,71,0.28);
+  }
+  .explain-box {
+    background: rgba(236,72,153,0.10);
+    border: 1px solid rgba(244,114,182,0.24);
+    color: #ffe7f3;
+    font-weight: 700;
+  }
+  .result-good { color: var(--ok); font-weight: 800; }
+  .result-bad { color: var(--ng); font-weight: 800; }
+  .mini { font-size: 13px; color: var(--muted); }
+  .result-panel {
+    background:
+      linear-gradient(135deg, rgba(56,189,248,0.16), rgba(139,92,246,0.20)),
+      var(--card-strong);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 26px;
+    box-shadow: var(--shadow);
+    padding: 20px;
+    margin-bottom: 18px;
+    backdrop-filter: blur(14px);
+  }
+  .result-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .result-title {
+    margin: 0;
+    font-size: 26px;
+  }
+  .score-big {
+    min-width: 190px;
+    text-align: center;
+    padding: 18px 16px;
+    border-radius: 24px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+  }
+  .score-big .score-label {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 6px;
+    font-weight: 700;
+  }
+  .score-big .score-num {
+    font-size: 42px;
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .score-big .score-sub {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .judge-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 14px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 900;
+    margin-top: 10px;
+  }
+  .judge-pass { background: rgba(34,197,94,0.16); color: #b7f7c9; border: 1px solid rgba(134,239,172,0.34); }
+  .judge-fail { background: rgba(244,114,182,0.16); color: #ffd5de; border: 1px solid rgba(251,113,133,0.3); }
+  .result-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .result-mini {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 18px;
+    padding: 14px;
+    text-align: center;
+  }
+  .result-mini .v {
+    font-size: 24px;
+    font-weight: 900;
+    margin-bottom: 4px;
+  }
+  .result-mini .k {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .review-panel {
+    background:
+      linear-gradient(135deg, rgba(244,114,182,0.12), rgba(56,189,248,0.12)),
+      var(--card-strong);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 26px;
+    box-shadow: var(--shadow);
+    padding: 20px;
+    margin-bottom: 18px;
+  }
+  .review-title {
+    margin: 0 0 8px;
+    font-size: 24px;
+  }
+  .review-lead {
+    margin: 0 0 16px;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+  .review-list {
+    display: grid;
+    gap: 14px;
+  }
+  .review-item {
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 22px;
+    padding: 16px;
+    background: rgba(255,255,255,0.05);
+  }
+  .review-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: flex-start;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .review-head h3 {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.65;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 34px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: rgba(255,255,255,0.08);
+    color: #fdf2f8;
+  }
+  .chip.bad {
+    background: rgba(244,114,182,0.16);
+    color: #ffd5df;
+    border-color: rgba(251,113,133,0.28);
+  }
+  .review-block {
+    border-radius: 18px;
+    padding: 12px 14px;
+    margin-top: 10px;
+    line-height: 1.85;
+  }
+  .review-block.user {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.10);
+  }
+  .review-block.correct {
+    background: rgba(34,197,94,0.12);
+    border: 1px solid rgba(134,239,172,0.24);
+  }
+  .review-block.explain {
+    background: rgba(56,189,248,0.10);
+    border: 1px solid rgba(125,211,252,0.22);
+  }
+  .footer-note { color: var(--muted); line-height: 1.8; font-size: 13px; }
+  .hidden { display: none !important; }
+  @media (max-width: 900px) {
+    .wrap { padding: 12px 12px 96px; }
+    .toolbar, .stats, .modebar, .result-grid { grid-template-columns: 1fr; gap: 10px; }
+    .span-3, .span-4, .span-6, .span-8, .span-9, .span-12 { grid-column: span 1; }
+    .hero, .card, .result-panel, .review-panel { border-radius: 22px; }
+    h1 { font-size: 26px; line-height: 1.35; }
+    .sub { font-size: 14px; line-height: 1.8; }
+    .q-header { flex-direction: column; align-items: stretch; }
+    .q-title { font-size: 18px; }
+    .q-stem { font-size: 15px; }
+    .choice { padding: 16px 14px; min-height: 70px; }
+    .stats .num { font-size: 24px; }
+    .score-big { width: 100%; }
+    .sticky-actions { position: sticky; bottom: 8px; z-index: 20; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <h1>解剖学試験対策問題</h1>
+    </div>
+
+    <div class="toolbar">
+      <div class="card span-3">
+        <label for="mode">モード</label>
+        <select id="mode">
+          <option value="study">学習モード</option>
+          <option value="test">テストモード</option>
+        </select>
+      </div>
+      <div class="card span-3">
+        <label for="category">分野</label>
+        <select id="category"></select>
+      </div>
+      <div class="card span-3">
+        <label for="search">検索</label>
+        <input id="search" type="text" placeholder="例：心臓、肺、腎臓" />
+      </div>
+      <div class="card span-3">
+        <label>復習</label>
+        <button id="showWrongBtn" class="warn">まちがえた問題だけ表示</button>
+      </div>
+    </div>
+
+    <div class="modebar">
+      <div class="card span-3">
+        <label for="shuffle">並び順</label>
+        <button id="shuffleBtn" class="ghost">問題をシャッフル</button>
+      </div>
+      <div class="card span-3">
+        <label for="resetAnswers">解答操作</label>
+        <button id="resetBtn" class="ghost">選んだ答えをリセット</button>
+      </div>
+      <div class="card span-3">
+        <label for="grade">採点</label>
+        <button id="gradeBtn" class="primary">答え合わせをする</button>
+      </div>
+      <div class="card span-3">
+        <label for="toggleExplain">解説表示</label>
+        <button id="toggleExplainBtn" class="soft">解説をまとめて表示 / 非表示</button>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="card item span-3"><div class="num" id="totalCount">75</div><div class="lab">表示中の問題数</div></div>
+      <div class="card item span-3"><div class="num" id="answeredCount">0</div><div class="lab">答えた問題数</div></div>
+      <div class="card item span-3"><div class="num" id="correctCount">0</div><div class="lab">正解数</div></div>
+      <div class="card item span-3"><div class="num" id="accuracy">0%</div><div class="lab">正答率</div></div>
+    </div>
+
+    <div class="toolbar">
+      <div class="card span-3">
+        <label for="passScore">合格ライン（100点満点）</label>
+        <select id="passScore">
+          <option value="60">60点</option>
+          <option value="70" selected>70点</option>
+          <option value="80">80点</option>
+          <option value="90">90点</option>
+        </select>
+      </div>
+      <div class="card span-9 sticky-actions">
+        <span class="label-spacer" aria-hidden="true"></span>
+        <button id="retestBtn" class="warn">まちがえた問題から10問再テスト</button>
+      </div>
+    </div>
+
+    <section id="resultPanel" class="result-panel hidden">
+      <div class="result-head">
+        <div>
+          <div class="mini">テスト結果</div>
+          <h2 class="result-title">採点結果</h2>
+          <div id="resultMessage" class="sub">採点するとここに結果が出ます。</div>
+        </div>
+        <div class="score-big">
+          <div class="score-label">100点換算</div>
+          <div class="score-num" id="scoreOutOf100">0</div>
+          <div class="score-sub" id="scoreRaw">0 / 0問 正解</div>
+          <div id="judgeBadge" class="judge-badge judge-fail">未採点</div>
+        </div>
+      </div>
+      <div class="result-grid">
+        <div class="result-mini"><div class="v" id="resultTotal">0</div><div class="k">出題数</div></div>
+        <div class="result-mini"><div class="v" id="resultAnswered">0</div><div class="k">解答数</div></div>
+        <div class="result-mini"><div class="v" id="resultCorrect">0</div><div class="k">正解数</div></div>
+        <div class="result-mini"><div class="v" id="resultAccuracy">0%</div><div class="k">正答率</div></div>
+        <div class="result-mini"><div class="v" id="resultPassLine">70点</div><div class="k">合格ライン</div></div>
+      </div>
+    </section>
+
+    <section id="wrongReviewPanel" class="review-panel hidden">
+      <h2 class="review-title">まちがえた問題の解説</h2>
+      <p id="wrongReviewLead" class="review-lead">採点後に、ここへ問題ごとの解説が出ます。</p>
+      <div id="wrongReviewList" class="review-list"></div>
+    </section>
+
+    <div id="questions"></div>
+  </div>
+
+  <script>
+    const questions = [
+      {id:1, cat:"心臓・血管", stem:"次のうち右心房と右心室の間にある弁はどれか？", type:"single", choices:["肺動脈弁","大動脈弁","僧帽弁","三尖弁","半月弁"], answer:[4], explain:"心臓の中には、血が逆もどりしないようにするドアがあります。右心房と右心室の間のドアが三尖弁です。"},
+      {id:2, cat:"心臓・血管", stem:"次の部位のうち全身に血液を送り出す部位はどれか？", type:"single", choices:["右心房","右心室","右心耳","左心房","左心室"], answer:[5], explain:"左心室は、心臓の中でもいちばん強く血を送り出す部屋です。ここから全身へ血液が出ていきます。"},
+      {id:3, cat:"心臓・血管", stem:"次の部位のうち肺に血液を送り出す部位はどれか？", type:"single", choices:["右心房","右心室","左心房","左心室","左心耳"], answer:[2], explain:"右心室は、酸素が少ない血を肺へ送る部屋です。肺で新しい酸素をもらいます。"},
+      {id:4, cat:"心臓・血管", stem:"酸素と栄養素を供給する血管はどれか？", type:"single", choices:["大動脈","大静脈","肺動脈","肺静脈","冠状動脈"], answer:[5], explain:"心臓自身にも酸素や栄養が必要です。それを運ぶ特別な血管が冠状動脈です。"},
+      {id:5, cat:"心臓・血管", stem:"次のうち正しいものはどれか？", type:"multi", choices:["房室結節はペースメーカーと呼ばれる。","洞房結節は上大静脈口の近傍に位置する。","房室結節は冠状静脈洞口の近傍に位置する。","左脚と右脚はプルキンエ線維へ興奮を伝える。","プルキンエ線維は心室壁に放散している。"], answer:[2,3,4,5], explain:"心臓は電気の合図で動きます。洞房結節から始まった合図が、房室結節、左右の脚、プルキンエ線維へと伝わります。"},
+      {id:6, cat:"心臓・血管", stem:"次のうち正しいものはどれか？", type:"single", choices:["体循環を小循環という。","肺循環を大循環という。","大循環では動脈に静脈血が流れる。","肺循環では静脈に動脈血が流れる。","動脈の中膜は静脈の中膜に比べて薄い。"], answer:[4], explain:"肺循環では、肺静脈に酸素をたくさんふくんだ血が流れます。名前に静脈とついていても、中の血は酸素が多いです。"},
+      {id:7, cat:"心臓・血管", stem:"次のうち正しいものはどれか？", type:"multi", choices:["心臓は胸腔内に位置する。","心臓の2/3は正中線よりも右側に位置する。","心臓の心尖は右第2肋間の鎖骨中線付近に位置する。","心臓壁は心内膜、心筋、心外膜の3層から構成される。","心筋は左心室より右心室の方が厚い。"], answer:[1,4], explain:"心臓は胸の中にあります。また、心臓の壁は内側から心内膜、心筋、心外膜の3つでできています。"},
+      {id:8, cat:"心臓・血管", stem:"次のうち正しいものはどれか？", type:"single", choices:["右心室から左右1本ずつの肺動脈が出る。","左心房には左右1本ずつの肺静脈が入る。","右心房に上大静脈と下大静脈が入る。","胸部大動脈と腹部大動脈を合わせて上行大動脈という。","下行大動脈は横隔膜の大静脈孔を通過する。"], answer:[3], explain:"右心房には、体じゅうを回ってきた血が上大静脈と下大静脈から入ります。"},
+      {id:9, cat:"心臓・血管", stem:"次のうち正しいものはどれか？", type:"multi", choices:["腹腔動脈は腹部大動脈から直接分岐する。","腹腔動脈は主に小腸と大腸に分布する。","左右の総腸骨静脈が合わさり下大静脈となる。","門脈に含まれる血液は静脈血である。","肝静脈は直接下大静脈へ注ぐ。"], answer:[1,3,4,5], explain:"腹腔動脈はおなかの大事な臓器へ分かれる血管です。門脈や肝静脈も、肝臓にかかわる大切な血の通り道です。"},
+      {id:10, cat:"心臓・血管", stem:"次のうち正しいものはどれか？", type:"multi", choices:["腸リンパ本幹と腰リンパ本幹が合流して乳糜槽を形成する。","乳糜槽は胸管へ注ぐ。","胸管は左静脈角へ注ぐ。","リンパ管には弁機構が存在する。","右下肢のリンパは右リンパ本幹へ注ぐ。"], answer:[1,2,3,4], explain:"リンパの流れは、乳糜槽から胸管へ進み、最後は左静脈角に入ります。リンパ管にも逆流を防ぐ弁があります。"},
+
+      {id:11, cat:"呼吸", stem:"次のうち下気道に属するものはどれか？", type:"multi", choices:["喉頭","気管","気管支","右肺","左肺"], answer:[1,2,3,4,5], explain:"空気の通り道のうち、のどより下の部分を下気道と考えます。喉頭、気管、気管支、肺がふくまれます。"},
+      {id:12, cat:"呼吸", stem:"次のうち気管支の特徴として正しいものはどれか？", type:"single", choices:["右主気管支は左主気管支よりも太くて短い。","右主気管支は左主気管支よりも太くて長い。","右主気管支は左主気管支よりも細くて短い。","右主気管支は左主気管支よりも細くて長い。","右主気管支と左主気管支は左右対称である。"], answer:[1], explain:"右の主気管支は左より太くて短いです。なので、食べ物などがまちがって入りやすいです。"},
+      {id:13, cat:"呼吸", stem:"次のうち肺の構造のうち正しいものはどれか？", type:"single", choices:["右肺は左肺よりも小さい。","右肺も左肺も2葉からなる。","右肺も左肺も3葉からなる。","右肺は2葉左肺は3葉からなる。","右肺は3葉、左肺は2葉からなる。"], answer:[5], explain:"右肺は3つの葉、左肺は2つの葉に分かれています。左は心臓の場所をあけるため少し小さめです。"},
+      {id:14, cat:"呼吸", stem:"次のうち正しいものはどれか？", type:"multi", choices:["右主気管支の分岐角は左主気管支の分岐角より小さい。","気管分岐部は約70度の角度をなす。","気管は第5胸椎の高さで左右に分岐する。","横隔膜は右側が左側より高い。","右肺門は左肺門より高い。"], answer:[1,2,3,4], explain:"右の気管支は左よりまっすぐ気味です。横隔膜は肝臓がある右側のほうが少し高いです。"},
+      {id:15, cat:"呼吸", stem:"肺に酸素と栄養を供給する血管はどれか？", type:"single", choices:["大動脈","大静脈","肺動脈","肺静脈","気管支動脈"], answer:[5], explain:"肺でガス交換をする血の流れとは別に、肺そのものを養うための血管があります。それが気管支動脈です。"},
+      {id:16, cat:"呼吸", stem:"次のうち正しいものはどれか？", type:"multi", choices:["肺動脈は肺門を通る。","肺静脈は肺門を通る。","気管支動脈は肺門を通る。","肺尖は鎖骨の2～3cm上方に達する。","肺胞の全表面積は約50㎡である。"], answer:[1,2,3,4], explain:"肺門は肺の出入り口です。いろいろな血管や気管支がそこを通ります。肺のてっぺんは鎖骨より少し上まであります。"},
+      {id:17, cat:"呼吸", stem:"次のうち正しいものはどれか？", type:"multi", choices:["鼻腔は上・中・下鼻道に分かれる。","咽頭は気管を連結する。","気管は食道の前に位置する。","気管の後壁には軟骨が見られない。","気管は横隔内に存在する。"], answer:[1,3,4], explain:"気管は食道の前にあります。また、気管の後ろ側は軟骨がなく、少しやわらかくなっています。"},
+
+      {id:18, cat:"消化", stem:"次のうち正しいものはどれか？", type:"multi", choices:["食道は縦隔に存在する。","食道には3か所の生理的狭窄部がある。","胃の入口を幽門、出口を噴門という。","胃は3層の筋層で構成される。","胃は腹腔動脈によって栄養される。"], answer:[1,2,4,5], explain:"食道は胸の真ん中あたりを通ります。胃には食べ物をこねたり送ったりするための3つの筋の層があります。"},
+      {id:19, cat:"消化", stem:"次のうち正しいものはどれか？", type:"multi", choices:["小腸は全長6mほどの長さである。","小腸は口側より十二指腸、回腸、空腸の順に区分される。","小腸は2層の筋層で構成される。","十二指腸下行部にファーター乳頭が見られる。","十二指腸は膵頭部をC字状に囲む。"], answer:[1,3,4,5], explain:"小腸はとても長い管です。十二指腸の下行部には、胆汁や膵液が出てくるファーター乳頭があります。"},
+      {id:20, cat:"消化", stem:"次のうち正しいものはどれか？", type:"single", choices:["盲腸は小腸に属する。","虫垂は盲腸に付着している。","大腸は結腸と盲腸からなる。","内肛門括約筋は随意筋である。","外肛門括約筋は平滑筋である。"], answer:[2], explain:"虫垂は、盲腸にくっついている細い袋のような部分です。"},
+      {id:21, cat:"消化", stem:"次のうち正しいものはどれか？", type:"single", choices:["『盲腸』⇒『横行結腸』⇒『上行結腸』⇒『下行結腸』⇒『S状結腸』⇒『直腸』","『盲腸』⇒『上行結腸』⇒『下行結腸』⇒『横行結腸』⇒『S状結腸』⇒『直腸』","『盲腸』⇒『上行結腸』⇒『横行結腸』⇒『S状結腸』⇒『下行結腸』⇒『直腸』","『盲腸』⇒『上行結腸』⇒『横行結腸』⇒『下行結腸』⇒『直腸』⇒『S状結腸』","『盲腸』⇒『上行結腸』⇒『横行結腸』⇒『下行結腸』⇒『S状結腸』⇒『直腸』"], answer:[5], explain:"大腸は、盲腸から始まり、上行結腸、横行結腸、下行結腸、S状結腸、直腸の順で続きます。"},
+      {id:22, cat:"消化", stem:"次のうち正しいものはどれか？", type:"multi", choices:["肝臓は肝鎌状間膜で、右葉、左葉に分かれる。","肝臓右葉は、左葉に比べて小さい。","肝臓の栄養血管は固有肝動脈である。","肝臓の機能血管は門脈である。","門脈は肝臓全体の血流の80％を占める。"], answer:[1,3,4,5], explain:"肝臓には栄養を送る血管と、はたらきに使う血管があります。門脈は肝臓へ入る血の多くを運びます。"},
+      {id:23, cat:"消化", stem:"次のうち正しいものはどれか？", type:"multi", choices:["肝門からは固有肝動脈、門脈、総肝管である。","胆のうは肝臓の下面に位置する。","胆のうは胆汁を生産する。","総肝管と胆のう管が合流して総胆管である。","総胆管は膵管と合流して十二指腸へ開口する。"], answer:[1,2,4,5], explain:"胆のうは胆汁をためる場所です。胆汁を作るのは肝臓です。作られた胆汁は管を通って十二指腸へ出ます。"},
+      {id:24, cat:"消化", stem:"次のうち正しいものはどれか？", type:"multi", choices:["膵頭部は十二指腸に接している。","膵尾部は十二指腸に接している。","膵臓は内分泌部と外分泌部を有する。","膵臓の外分泌部を膵島と呼ぶ。","膵臓を栄養した血液は門脈へ注ぐ。"], answer:[1,3,5], explain:"膵頭部は十二指腸の近くにあります。膵臓は、消化液を出す仕事とホルモンを出す仕事の両方をします。"},
+      {id:25, cat:"消化", stem:"次のうち正しいものはどれか？", type:"multi", choices:["腹膜に包まれた腔所を腹膜腔という。","腹膜は連続する一枚の膜である。","壁側腹膜と臓側腹膜をつなぐ腹膜を間膜という。","臓器へのびる間膜は行きと帰りで二重になる。","間膜内に血管は含まれない。"], answer:[1,2,3,4], explain:"腹膜はおなかの中をおおううすい膜です。間膜は臓器を支え、血管や神経の通り道にもなります。"},
+      {id:26, cat:"消化", stem:"次のうち腹膜後器官はどれか？", type:"single", choices:["食道","胃","脾臓","膵臓","肝臓"], answer:[4], explain:"膵臓は、おなかの膜の後ろ側にある臓器です。これを腹膜後器官といいます。"},
+      {id:27, cat:"消化", stem:"次のうち間膜をもつ臓器はどれか？", type:"multi", choices:["肝臓","膵臓","胃","空腸","横行結腸"], answer:[1,3,4,5], explain:"胃や空腸、横行結腸などは、間膜でつながって支えられています。"},
+
+      {id:28, cat:"腎臓・尿", stem:"次のうち正しいものはどれか？", type:"multi", choices:["腎臓は第12胸椎～第3腰椎の間に位置する。","腎臓は腹膜後器官である。","右腎は左腎より1/2腰椎分高い位置に存在する。","右腎は十二指腸に接する。","腎臓の内側中央部を腎門という。"], answer:[1,2,4,5], explain:"腎臓は背中側の高いところにある臓器です。右腎は肝臓の影響などで少し低くなります。"},
+      {id:29, cat:"腎臓・尿", stem:"次のうち正しいものはどれか？", type:"single", choices:["腎臓の重さは約500gである。","腎臓の長さは約30cmである。","尿管の長さは約30cmである。","男性の尿管は約15cmである。","女性の尿管は約3cmである。"], answer:[3], explain:"尿管は、腎臓から膀胱まで尿を運ぶ管です。長さはだいたい30cmくらいです。"},
+      {id:30, cat:"腎臓・尿", stem:"次のうち正しいものはどれか？", type:"multi", choices:["腎臓の機能的単位をネフロンという。","ネフロンは腎小体と尿細管からなる。","腎小体は糸球体とボウマン嚢からなる。","ボウマン嚢は糸球体を包んでいる。","糸球体は静脈の塊である。"], answer:[1,2,3,4], explain:"ネフロンは腎臓の小さな仕事場です。血をこして、いらないものを尿にしていきます。"},
+      {id:31, cat:"腎臓・尿", stem:"次のうち正しいものはどれか？", type:"single", choices:["『近位尿細管』⇒『ヘンレループ』⇒『遠位尿細管』⇒『集合管』⇒『腎杯・腎盂（じんう）』⇒『尿管』⇒『膀胱』⇒『尿道』","『遠位尿細管』⇒『ヘンレループ』⇒『近位尿細管』⇒『集合管』⇒『腎杯・腎盂（じんう）』⇒『尿管』⇒『膀胱』⇒『尿道』","『近位尿細管』⇒『遠位尿細管』⇒『ヘンレループ』⇒『集合管』⇒『腎杯・腎盂（じんう）』⇒『尿管』⇒『膀胱』⇒『尿道』","『近位尿細管』⇒『ヘンレループ』⇒『遠位尿細管』⇒『集合管』⇒『尿管』⇒『腎杯・腎盂（じんう）』⇒『膀胱』⇒『尿道』","『近位尿細管』⇒『ヘンレループ』⇒『集合管』⇒『遠位尿細管』⇒『腎杯・腎盂（じんう）』⇒『膀胱』⇒『尿管』⇒『尿道』"], answer:[1], explain:"尿は、尿細管を通って少しずつできあがり、最後に腎盂、尿管、膀胱、尿道の順に進みます。"},
+      {id:32, cat:"腎臓・尿", stem:"次のうち正しいものはどれか？", type:"multi", choices:["尿管には生理的狭窄部位が2ヶ所ある。","尿管は腹膜後器官である。","膀胱の筋は平滑筋からなる。","内尿道括約筋は不随意筋である。","外尿道括約筋は随意筋である。"], answer:[2,3,4,5], explain:"膀胱の壁の筋肉は平滑筋です。おしっこを出したり止めたりするしくみには、自分で動かせる筋肉と自分では動かせない筋肉があります。"},
+      {id:33, cat:"腎臓・尿", stem:"次のうち正しいものはどれか？", type:"multi", choices:["女性の尿道は男性に比べて短い。","女性では子宮の前方に膀胱が位置する。","女性では直腸の前方に子宮が位置する。","男性では膀胱の前方に直腸が位置する。","男性の尿道は前立腺を貫通する。"], answer:[1,2,3,5], explain:"女性の尿道は男性より短いです。男性の尿道は前立腺の中を通ります。"},
+
+      {id:34, cat:"生殖", stem:"次のうち精子を産生する部位はどれか？", type:"single", choices:["精巣","精巣上体","精管","精嚢","前立腺"], answer:[1], explain:"精子を作るのは精巣です。"},
+      {id:35, cat:"生殖", stem:"次のうち正しいものはどれか？", type:"multi", choices:["陰茎には3本の海綿体がある。","精管は鼠径管内を通過する。","精管の長さは40cmである。","精管は骨盤内で膀胱の前方をまわる。","精管は前立腺を貫いて尿道に開く。"], answer:[1,2,3], explain:"陰茎には3本の海綿体があります。精管は鼠径管を通り、長さはおよそ40cmです。"},
+      {id:36, cat:"生殖", stem:"次のうち正しいものはどれか？", type:"multi", choices:["子宮の両側には卵巣がある。","卵巣は実質性臓器である。","卵管は中空性臓器である。","卵管の子宮側1/3を卵管膨大部という。","卵管の外側端は腹腔に開口する。"], answer:[1,2,3,5], explain:"卵巣はたまごを育てる場所です。卵管の先は腹腔に開いていて、そこから卵を受け取ります。"},
+      {id:37, cat:"生殖", stem:"次のうち正しいものはどれか？", type:"multi", choices:["子宮の上部2/3を子宮体部という。","子宮の下部1/3を子宮頸部という。","子宮体部上端を子宮底部という。","子宮頸部下端は腟につながる。","卵管は子宮頸部に開口する。"], answer:[1,2,3,4], explain:"子宮は上の広い部分が子宮体部、下の細い部分が子宮頸部です。いちばん上は子宮底部といいます。"},
+      {id:38, cat:"生殖", stem:"次のうち正しいものはどれか？", type:"single", choices:["男ではミュラー管が精管と精巣上体に分化する。","女ではウォルフ管が卵管に分化する。","生殖隆起は男性で陰茎亀頭に、女性では陰核に分化する。","生殖結節は男性では陰嚢に、女性では大陰唇に分化する。","尿道ヒダは男性では尿道海綿体に、女性では小陰唇に分化する。"], answer:[5], explain:"赤ちゃんの体ができていく途中で、尿道ヒダは女の子では小陰唇になります。"},
+
+      {id:39, cat:"内分泌", stem:"次のうち内分泌器官はどれか？", type:"multi", choices:["脳下垂体","上皮小体","精巣上体","精巣","卵巣"], answer:[1,2,4,5], explain:"内分泌器官は、ホルモンを出して体のはたらきを調節する場所です。"},
+      {id:40, cat:"内分泌", stem:"次のうち下垂体前葉ホルモンはどれか？", type:"multi", choices:["成長ホルモン","抗利尿ホルモン","甲状腺刺激ホルモン","副腎皮質刺激ホルモン","プロラクチン"], answer:[1,3,4,5], explain:"下垂体前葉は、成長ホルモンや甲状腺刺激ホルモンなど、体を動かす大事な合図を出します。"},
+      {id:41, cat:"内分泌", stem:"次のうち甲状腺について正しいものはどれか？", type:"single", choices:["甲状軟骨の上方に位置する。","左右2葉に分かれている。","狭部は第4～5気管軟骨の高さに位置する。","気管と食道の間に挟まれている。","前面に合計2個の副甲状腺が付着する。"], answer:[2], explain:"甲状腺は、のどの前にあるホルモンの工場です。右葉と左葉に分かれています。"},
+      {id:42, cat:"内分泌", stem:"次のうち正しいものはどれか？", type:"multi", choices:["左右2対ある。","腹膜後器官である。","腎臓の下方にある。","皮質はステロイドホルモンを分泌する。","髄質はアドレナリンを分泌する。"], answer:[2,4,5], explain:"副腎は腎臓の上にある小さな臓器です。外側はステロイドホルモン、内側はアドレナリンなどを出します。"},
+      {id:43, cat:"内分泌", stem:"次のうち正しいものはどれか？", type:"single", choices:["上甲状腺動脈は鎖骨下動脈から分岐する。","下甲状腺動脈は外頚動脈から分岐する。","左副腎静脈は左腎静脈に注ぐ。","右副腎静脈は右腎静脈に注ぐ。","左精巣静脈は下大静脈に注ぐ。"], answer:[3], explain:"左副腎静脈は左腎静脈に流れこみます。"},
+
+      {id:44, cat:"脳・神経", stem:"次のうち脳幹を構成するものはどれか？", type:"single", choices:["大脳","中脳","小脳","間脳","脊髄"], answer:[2], explain:"脳幹は中脳・橋・延髄からできています。命を守る大切な働きをしています。"},
+      {id:45, cat:"脳・神経", stem:"次のうちくも膜下腔に通じるものはどれか？", type:"single", choices:["側脳室","室間孔","第3脳室","中脳水道","第4脳室"], answer:[5], explain:"脳脊髄液は第4脳室から外へ出て、くも膜下腔へ流れます。"},
+      {id:46, cat:"脳・神経", stem:"次のうち正しいものはどれか？", type:"multi", choices:["脳脊髄液は側脳室で産生される。","脳脊髄液は第3脳室で産生される。","脳脊髄液は中脳水道で産生される。","脳脊髄液は第4脳室で産生される。","脳脊髄液はクモ膜顆粒から吸収される。"], answer:[1,2,4,5], explain:"脳脊髄液は脳の中の脳室で作られ、最後はクモ膜顆粒から吸収されます。"},
+      {id:47, cat:"脳・神経", stem:"次のうち正しいものはどれか？", type:"multi", choices:["神経系は中枢神経と末梢神経からなる。","脳は中枢神経系に属する。","脳神経は中枢神経系に属する。","脊髄は中枢神経系に属する。","脊髄神経は末梢神経系に属する。"], answer:[1,2,4,5], explain:"神経は大きく、中枢神経と末梢神経に分かれます。脳と脊髄は中枢神経です。"},
+      {id:48, cat:"脳・神経", stem:"次のうち正しいものはどれか？", type:"multi", choices:["頸神経は7対である。","胸神経は12対である。","腰神経は5対である。","仙骨神経は5対である。","尾骨神経は1対である。"], answer:[2,3,4,5], explain:"神経の対の数は決まっています。胸神経は12対、腰神経は5対です。"},
+      {id:49, cat:"脳・神経", stem:"次のうち正しいものはどれか？", type:"multi", choices:["第Ⅳ脳神経核は中脳に存在する。","第Ⅵ脳神経核は中脳に存在する。","第Ⅷ脳神経核は橋に存在する。","第Ⅹ脳神経核は延髄に存在する。","第Ⅻ脳神経核は延髄に存在する。"], answer:[1,3,4,5], explain:"脳神経の核は、中脳・橋・延髄に分かれてあります。"},
+      {id:50, cat:"脳・神経", stem:"次のうち視覚を支配するものはどれか？", type:"single", choices:["第Ⅰ脳神経","第Ⅱ脳神経","第Ⅲ脳神経","第Ⅳ脳神経","第Ⅴ脳神経"], answer:[2], explain:"ものを見る神経は視神経です。"},
+      {id:51, cat:"脳・神経", stem:"次のうち味覚を支配するものはどれか？", type:"single", choices:["第Ⅲ脳神経","第Ⅳ脳神経","第Ⅴ脳神経","第Ⅵ脳神経","第Ⅶ脳神経"], answer:[5], explain:"味を感じる神経はいくつかありますが、この問題の中では顔面神経が正しいです。"},
+      {id:52, cat:"脳・神経", stem:"次のうち聴覚を支配するものはどれか？", type:"single", choices:["第Ⅴ脳神経","第Ⅵ脳神経","第Ⅶ脳神経","第Ⅷ脳神経","第Ⅳ脳神経"], answer:[4], explain:"音を聞く神経は第Ⅷ脳神経です。"},
+      {id:53, cat:"脳・神経", stem:"次のうち眼球運動を支配するものはどれか？", type:"multi", choices:["第Ⅰ脳神経","第Ⅲ脳神経","第Ⅴ脳神経","第Ⅶ脳神経","第Ⅳ脳神経"], answer:[2,5], explain:"目を動かす神経には第Ⅲ脳神経や第Ⅳ脳神経があります。ほかに第Ⅵ脳神経もあります。"},
+      {id:54, cat:"脳・神経", stem:"次のうち正しいものはどれか？", type:"multi", choices:["脊髄は延髄に連なる。","脊髄は脊柱管内にある。","脊髄は脊柱管とほぼ同じ長さである。","脊髄は3層の膜で保護されている。","脊髄の前根と後根が合流して椎間孔を出る。"], answer:[1,2,4,5], explain:"脊髄は延髄の続きで、背骨の中を通っています。3枚の膜に守られています。"},
+      {id:55, cat:"脳・神経", stem:"次のうち正しいものはどれか？", type:"multi", choices:["脊髄中心部はH字形の灰白質からなる。","脊髄白質には神経細胞が多い。","脊髄前角には運動神経細胞がある。","脊髄後角には感覚神経細胞がある。","脊髄側角には自律神経細胞がある。"], answer:[1,3,4,5], explain:"脊髄のまんなかはH字形の灰白質です。前角は運動、後角は感覚、自律神経の場所もあります。"},
+      {id:56, cat:"脳・神経", stem:"次のうち運動神経が通る部位はどれか？", type:"single", choices:["視床","被殻","淡蒼球","内包前脚","延髄錐体"], answer:[5], explain:"体を動かす命令は、延髄錐体を通る大事な道を通ります。"},
+      {id:57, cat:"脳・神経", stem:"次のうち正しいものはどれか？", type:"multi", choices:["皮質脊髄路は大脳皮質と脊髄前角細胞とを結ぶ。","外側皮質脊髄路は延髄で交差する。","外側皮質脊髄路は側索を通る。","前皮質延髄路は延髄で交差する。","前皮質脊髄路は前索を通る。"], answer:[1,2,3,5], explain:"大脳から出た動けという命令は、皮質脊髄路を通って脊髄へ下っていきます。"},
+      {id:58, cat:"脳・神経", stem:"次のうち正しいものはどれか？", type:"multi", choices:["温痛覚を伝える外側脊髄視床路は脊髄で交差したあとに側索を通る。","粗大な触圧覚を伝える前脊髄視床路は、脊髄を交差したあとに側索を通る。","上半身の識別性触圧覚は、後索の楔状束を通った後に延髄で交差する。","下半身の意識される深部感覚は、後索の薄束を通った後に延髄で交差する。","下半身の意識されない深部感覚は、脊髄小脳路を通る。"], answer:[1,3,4,5], explain:"痛み、温かさ、ふれた感じ、深い感覚は、それぞれ決まった道を通って脳へ伝わります。"},
+      {id:59, cat:"脳・神経", stem:"次のうち正しいものはどれか？", type:"multi", choices:["脳は内頸動脈からの前方循環系と椎骨動脈からの後方循環系が存在する。","左右の前大脳動脈は前交通動脈を介して吻合する。","左右の後大脳動脈は後交通動脈を介して中大脳動脈と吻合する。","椎骨動脈は鎖骨下動脈から分岐する。","脳底動脈は外頸動脈から分岐する。"], answer:[1,2,4], explain:"脳へ行く血の道は、前から行く道と後ろから行く道があります。それらは脳の下でつながっています。"},
+      {id:60, cat:"脳・神経", stem:"次のうち正しいものはどれか？", type:"multi", choices:["前頭葉内側は前大脳動脈の血管支配を受ける。","前頭葉外側は中大脳動脈の血管支配を受ける。","頭頂葉内側は前大脳動脈の血管支配を受ける。","側頭葉外側は中大脳動脈の血管支配を受ける。","後頭葉内側は中大脳動脈の血管支配を受ける。"], answer:[1,2,3,4], explain:"脳の場所ごとに、どの血管が血を送るかがだいたい決まっています。"},
+
+      {id:61, cat:"皮膚・感覚器・筋", stem:"次のうち正しいものはどれか？", type:"multi", choices:["成人皮膚の表面積は約1.6㎡である。","成人皮膚の重量は体重の約16％である。","皮膚は表皮、真皮、皮下組織の3層からなる。","皮膚の表皮には血管が存在しない。","皮膚の表皮には膠原繊維が豊富に存在する。"], answer:[1,2,3,4], explain:"皮膚は体を守る大きなバリアです。表皮には血管がありません。"},
+      {id:62, cat:"皮膚・感覚器・筋", stem:"次のうち正しいものはどれか？", type:"multi", choices:["メルケル盤は表皮に分布し、痛覚を伝える。","自由神経終末は表皮に分布し、痛覚を伝える。","クラウゼ小体は真皮に分布し、触覚を伝える。","マイスネル小体は真皮に分布し、触覚を伝える。","パチニ小体は皮下組織に分布し、圧覚を伝える。"], answer:[2,4,5], explain:"皮膚には、痛みやさわった感じ、圧などを感じるセンサーがあります。クラウゼ小体は教科書で扱いが少し分かれることがあります。"},
+      {id:63, cat:"皮膚・感覚器・筋", stem:"次のうち正しいものはどれか？", type:"single", choices:["毛は真皮が変形したものである。","爪は真皮が変形したものである。","脂腺は毛包に付属し、皮脂を分泌する。","エクリン汗腺は腋窩や乳輪などの特定の場所に分布する。","アポクリン汗腺は全身の皮膚に広く分布する。"], answer:[3], explain:"脂腺は毛の近くにあり、皮脂を出して皮膚や毛を守ります。"},
+      {id:64, cat:"皮膚・感覚器・筋", stem:"次のうち正しいものはどれか？", type:"multi", choices:["網膜は視細胞、双極細胞、神経節細胞の3層からなる。","視細胞のうち錐体細胞は色覚に関与している。","視細胞のうち桿体細胞は明暗の識別に関与している。","視神経の出口を視神経乳頭といい、視細胞が存在しない。","黄斑中央のくぼみは中心窩といい、桿体細胞のみが存在する。"], answer:[1,2,3,4], explain:"網膜には、色を見る細胞と明るさを見る細胞があります。視神経乳頭には視細胞がありません。"},
+      {id:65, cat:"皮膚・感覚器・筋", stem:"次のうち正しいものはどれか？", type:"multi", choices:["眼球壁は3層からなる。","角膜と虹彩の間を前眼房という。","虹彩と水晶体の間を前眼房という。","眼房水は毛様体上皮から分泌され、シュレム管から吸収される。","涙液は涙腺から分泌され、涙点から涙小管に吸収された後上鼻道に至る。"], answer:[1,2,4], explain:"眼球の壁は3層です。前眼房は角膜と虹彩の間にあり、眼房水が流れています。"},
+      {id:66, cat:"皮膚・感覚器・筋", stem:"次のうち正しいものはどれか？", type:"multi", choices:["水晶体は無血管組織である。","チン小帯は水晶体と毛様体筋の間を結ぶ。","虹彩は水晶体の前方に位置し、目に入る光の量を調整している。","虹彩は放射状の瞳孔括約筋と輪状の瞳孔散大筋を含む。","硝子体は水晶体の後ろに存在し網膜に接している。"], answer:[1,2,3,5], explain:"水晶体は透明で血管がありません。虹彩は目に入る光の量を調節します。"},
+      {id:67, cat:"皮膚・感覚器・筋", stem:"次のうち正しいものはどれか？", type:"multi", choices:["鼓膜は外耳と中耳を隔てる。","耳管は中耳と上咽頭をつなぐ。","中耳には耳小骨が存在する。","アブミ骨は前庭窓に接している。","キヌタ骨は鼓膜に接している。"], answer:[1,2,3,4], explain:"鼓膜は音を受け取り、耳小骨がその振動を内耳へ伝えます。"},
+      {id:68, cat:"皮膚・感覚器・筋", stem:"次のうち正しいものはどれか？", type:"multi", choices:["内耳は側頭骨錐体部の中に存在する。","骨迷路の内面は骨膜で覆われ、外リンパで満たされる。","骨迷路は膜性の管で、内腔は内リンパで満たされる。","膜迷路は蝸牛、前庭、半規管に分けられる。","外リンパの振動は、前庭階から鼓室階に達し蝸牛窓で消失する。"], answer:[1,2,5], explain:"内耳は側頭骨の中にあり、音のゆれは外リンパを通って伝わります。"},
+      {id:69, cat:"皮膚・感覚器・筋", stem:"次のうち正しいものはどれか？", type:"multi", choices:["コルチ器は聴覚の受容器である。","卵形嚢と球形嚢は平衡覚の受容器である。","半規管膨大部には平衡斑と呼ばれる重力を認識する受容器がある。","内耳神経は蝸牛神経と前庭神経からなる。","大脳の聴覚野は側頭葉に存在する。"], answer:[1,2,4,5], explain:"コルチ器は音を感じる場所です。卵形嚢や球形嚢は体のかたむきや動きを感じます。"},
+      {id:70, cat:"皮膚・感覚器・筋", stem:"次のうち正しいものはどれか？", type:"multi", choices:["舌筋は平滑筋である。","舌根は咽頭の前壁の一部である。","舌の有郭乳頭は舌の分界溝の前に一列に並ぶ。","舌の糸状乳頭は角化し白く見える。","舌の茸状乳頭は赤い粒として見える。"], answer:[2,3,4,5], explain:"舌にはいろいろな形の乳頭があります。味や見た目にかかわっています。"},
+      {id:71, cat:"皮膚・感覚器・筋", stem:"次のうち正しいものはどれか？", type:"multi", choices:["味蕾は味覚を感受する受容器で、その上部にある味孔で外界と交通する。","味蕾は舌の葉状乳頭・有郭乳頭・茸状乳頭以外に咽頭後壁にも存在する。","1個の味蕾には50個から100個の味細胞が含まれる。","味細胞はⅠ型からⅣ型に分けられ、Ⅰ型が塩味や酸味を受容する。","味覚は延髄の孤束核を経由して大脳皮質の味覚野に達する。"], answer:[1,2,3,5], explain:"味蕾は味を感じる小さなセンサーです。味の情報は神経を通って脳へ運ばれます。"},
+      {id:72, cat:"皮膚・感覚器・筋", stem:"次のうち正しいものはどれか？", type:"multi", choices:["前頭洞は中鼻道に開口している。","上顎洞は中鼻道に開口している。","前篩骨洞は上鼻道に開口している。","後篩骨洞は上鼻道に開口している。","鼻涙管は下鼻道に開口している。"], answer:[1,2,4,5], explain:"副鼻腔はそれぞれ決まった鼻道へつながっています。鼻涙管は下鼻道に開きます。"},
+      {id:73, cat:"皮膚・感覚器・筋", stem:"次のうち正しいものはどれか？", type:"multi", choices:["鼻腔の天井部分に嗅上皮がある。","上鼻道は上鼻甲介の下方にある。","鼻腔は口蓋で口腔と境される。","副鼻腔は鼻道と交通している。","耳管は鼻腔と交通している。"], answer:[1,2,3,4], explain:"においを感じる場所は鼻の上のほうにあります。副鼻腔は鼻の中とつながっています。"},
+      {id:74, cat:"皮膚・感覚器・筋", stem:"次のうち平滑筋で構成されるものはどれか？", type:"single", choices:["心筋","血管壁","横隔筋","上腕二頭筋","下腿三頭筋"], answer:[2], explain:"平滑筋は、自分で動かそうとしても動かせない筋肉です。血管の壁などにあります。"},
+      {id:75, cat:"皮膚・感覚器・筋", stem:"次のうち横紋筋で構成されるものはどれか？", type:"multi", choices:["心筋","尿管","上腕三頭筋","大腿二頭筋","大腿四頭筋"], answer:[1,3,4,5], explain:"横紋筋はしましまに見える筋肉です。心筋や手足の筋肉がこれにあたります。"}
+    ];
+
+    const state = {
+      mode: 'study',
+      category: 'all',
+      search: '',
+      showWrongOnly: false,
+      showAllExplain: false,
+      order: [...questions.map(q => q.id)],
+      answers: JSON.parse(localStorage.getItem('anatomyQuizAnswers') || '{}'),
+      graded: false,
+      wrongIds: JSON.parse(localStorage.getItem('anatomyQuizWrongIds') || '[]'),
+      passScore: Number(localStorage.getItem('anatomyQuizPassScore') || '70'),
+      retestMode: false,
+      retestIds: [],
+      retestAnswers: {}
+    };
+
+    const categoryEl = document.getElementById('category');
+    const modeEl = document.getElementById('mode');
+    const searchEl = document.getElementById('search');
+    const questionsEl = document.getElementById('questions');
+    const showWrongBtn = document.getElementById('showWrongBtn');
+    const gradeBtn = document.getElementById('gradeBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const shuffleBtn = document.getElementById('shuffleBtn');
+    const toggleExplainBtn = document.getElementById('toggleExplainBtn');
+    const passScoreEl = document.getElementById('passScore');
+    const retestBtn = document.getElementById('retestBtn');
+    const wrongReviewPanel = document.getElementById('wrongReviewPanel');
+    const wrongReviewLead = document.getElementById('wrongReviewLead');
+    const wrongReviewList = document.getElementById('wrongReviewList');
+    passScoreEl.value = String(state.passScore);
+
+    function uniqueCats() {
+      return ['all', ...new Set(questions.map(q => q.cat))];
+    }
+
+    function initCategories() {
+      categoryEl.innerHTML = uniqueCats().map(c => `<option value="${c}">${c === 'all' ? 'すべての分野' : c}</option>`).join('');
+    }
+
+    function currentAnswerStore() {
+      return state.retestMode ? state.retestAnswers : state.answers;
+    }
+
+    function currentWrongIdsFromActiveList() {
+      const list = filteredQuestions();
+      const store = currentAnswerStore();
+      return list.filter(q => {
+        const ans = store[q.id] || [];
+        return ans.length > 0 && !equalSet(ans, q.answer);
+      }).map(q => q.id);
+    }
+
+    function getOrderedQuestions() {
+      const map = new Map(questions.map(q => [q.id, q]));
+      if (state.retestMode) {
+        return state.retestIds.map(id => map.get(id)).filter(Boolean);
+      }
+      return state.order.map(id => map.get(id));
+    }
+
+    function filteredQuestions() {
+      const keyword = state.search.trim().toLowerCase();
+      return getOrderedQuestions().filter(q => {
+        const matchRetest = !state.retestMode || state.retestIds.includes(q.id);
+        const matchCategory = state.retestMode ? true : (state.category === 'all' || q.cat === state.category);
+        const matchWrong = state.retestMode ? true : (!state.showWrongOnly || state.wrongIds.includes(q.id));
+        const blob = [q.stem, ...q.choices, q.explain, q.cat, String(q.id)].join(' ').toLowerCase();
+        const matchSearch = state.retestMode ? true : (!keyword || blob.includes(keyword));
+        return matchRetest && matchCategory && matchWrong && matchSearch;
+      });
+    }
+
+    function save() {
+      localStorage.setItem('anatomyQuizAnswers', JSON.stringify(state.answers));
+      localStorage.setItem('anatomyQuizWrongIds', JSON.stringify(state.wrongIds));
+      localStorage.setItem('anatomyQuizPassScore', String(state.passScore));
+    }
+
+    function equalSet(arr1, arr2) {
+      const a = [...arr1].sort((x,y)=>x-y);
+      const b = [...arr2].sort((x,y)=>x-y);
+      return a.length === b.length && a.every((v,i)=>v===b[i]);
+    }
+
+    function answerText(q) {
+      return q.answer.map(n => `${n}. ${q.choices[n-1]}`).join(' / ');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function selectionText(q, arr) {
+      if (!arr || !arr.length) return '未解答';
+      return arr.map(n => `${n}. ${q.choices[n - 1]}`).join(' / ');
+    }
+
+    function detailedWrongExplanation(q, userAns) {
+      const selectedWrong = userAns.filter(n => !q.answer.includes(n));
+      const selectedCorrect = userAns.filter(n => q.answer.includes(n));
+      const missed = q.answer.filter(n => !userAns.includes(n));
+      const parts = [];
+
+      parts.push(`この問題は「${q.stem.replace(/？$/, '')}」を確認する問題です。`);
+
+      if (!userAns.length) {
+        parts.push('今回は答えが選ばれていませんでした。まずは問題文をよく見て、「1つ選ぶ問題なのか」「正しいものをすべて選ぶ問題なのか」を先に確認すると、落ち着いて答えをしぼりやすくなります。');
+      } else if (q.type === 'single') {
+        parts.push(`あなたが選んだ答えは「${selectionText(q, userAns)}」でしたが、正しい答えは「${answerText(q)}」です。1つ選ぶ問題では、いちばん合うものを1つだけ確実に選ぶことが大切です。`);
+      } else {
+        parts.push('この問題は、正しいものを全部選ぶ形式です。1つだけ合っていても、余計な選択肢を選んだり、必要な選択肢を選びもらしたりすると不正解になります。');
+        if (selectedWrong.length) {
+          parts.push(`今回まちがって選んだのは「${selectionText(q, selectedWrong)}」です。ここは、正しい内容とまざって覚えてしまわないように注意したいところです。`);
+        }
+        if (missed.length) {
+          parts.push(`反対に、選ぶ必要があったのに選べていなかったのは「${selectionText(q, missed)}」です。正しい選択肢を丸ごと覚えるだけでなく、どの言葉がヒントになるかを見ると覚えやすくなります。`);
+        }
+        if (selectedCorrect.length) {
+          parts.push(`なお、「${selectionText(q, selectedCorrect)}」は正しく選べています。できている部分もあるので、あとは残りを整えれば大丈夫です。`);
+        }
+      }
+
+      parts.push(`ポイントは「${q.explain}」です。`);
+      parts.push('覚えるときは、正しい答えだけを暗記するより、「なぜそれが正しいのか」「ほかの選択肢はなぜちがうのか」を一緒に見直すと、似た問題にも強くなります。');
+
+      return parts.join(' ');
+    }
+
+    function renderWrongReview() {
+      const list = filteredQuestions();
+      const store = currentAnswerStore();
+      const wrongList = list.filter(q => {
+        const ans = store[q.id] || [];
+        return !equalSet(ans, q.answer);
+      });
+
+      const shouldShow = state.graded && wrongList.length > 0;
+      wrongReviewPanel.classList.toggle('hidden', !shouldShow);
+
+      if (!state.graded) return;
+      if (!wrongList.length) {
+        wrongReviewLead.textContent = '今回は、表示中の問題でまちがいはありませんでした。';
+        wrongReviewList.innerHTML = '';
+        return;
+      }
+
+      wrongReviewLead.textContent = `表示中の問題のうち、見直したい問題は ${wrongList.length} 問です。あなたの答えと正しい答えを比べながら、1問ずつ確認できます。`;
+
+      wrongReviewList.innerHTML = wrongList.map(q => {
+        const userAns = store[q.id] || [];
+        const userText = selectionText(q, userAns);
+        const correctText = answerText(q);
+        const detailText = detailedWrongExplanation(q, userAns);
+
+        return `
+          <article class="review-item">
+            <div class="review-head">
+              <h3>Q${q.id}. ${escapeHtml(q.stem)}</h3>
+              <span class="chip bad">${userAns.length ? '要見直し' : '未解答'}</span>
+            </div>
+            <div class="review-block user"><strong>あなたの答え：</strong>${escapeHtml(userText)}</div>
+            <div class="review-block correct"><strong>正しい答え：</strong>${escapeHtml(correctText)}</div>
+            <div class="review-block explain"><strong>解説：</strong>${escapeHtml(detailText)}</div>
+          </article>
+        `;
+      }).join('');
+    }
+
+
+    function onSelect(qid, choiceNo, checked) {
+      const q = questions.find(v => v.id === qid);
+      if (!q) return;
+      const store = currentAnswerStore();
+      let current = Array.isArray(store[qid]) ? [...store[qid]] : [];
+      if (q.type === 'single') {
+        store[qid] = checked ? [choiceNo] : [];
+      } else {
+        const set = new Set(current);
+        if (checked) set.add(choiceNo); else set.delete(choiceNo);
+        store[qid] = [...set].sort((a,b)=>a-b);
+      }
+      if (state.mode === 'study') state.graded = true;
+      if (!state.retestMode) {
+        updateWrongIds();
+        save();
+      }
+      render();
+    }
+
+    function updateWrongIds() {
+      state.wrongIds = questions.filter(q => {
+        const ans = state.answers[q.id] || [];
+        return ans.length > 0 && !equalSet(ans, q.answer);
+      }).map(q => q.id);
+    }
+
+    function gradeAll() {
+      state.graded = true;
+      updateWrongIds();
+      save();
+      render();
+      window.scrollTo({top: 0, behavior: 'smooth'});
+    }
+
+    function clearAnswers() {
+      if (!confirm(state.retestMode ? 'この再テストの答えを消しますか？' : '選んだ答えをすべて消しますか？')) return;
+      if (state.retestMode) {
+        state.retestAnswers = {};
+        state.graded = false;
+      } else {
+        state.answers = {};
+        state.graded = false;
+        state.wrongIds = [];
+        save();
+      }
+      render();
+    }
+
+    function shuffleOrder() {
+      const ids = [...state.order];
+      for (let i = ids.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [ids[i], ids[j]] = [ids[j], ids[i]];
+      }
+      state.order = ids;
+      render();
+    }
+
+    function stats() {
+      const list = filteredQuestions();
+      const store = currentAnswerStore();
+      const answered = list.filter(q => (store[q.id] || []).length > 0).length;
+      const correct = list.filter(q => {
+        const ans = store[q.id] || [];
+        return ans.length > 0 && equalSet(ans, q.answer);
+      }).length;
+      const accuracy = answered ? Math.round(correct / answered * 100) : 0;
+      const score100 = list.length ? Math.round((correct / list.length) * 100) : 0;
+      const passed = score100 >= state.passScore;
+      return {total: list.length, answered, correct, accuracy, score100, passed};
+    }
+
+    function renderResultPanel(s) {
+      const panel = document.getElementById('resultPanel');
+      const shouldShow = state.graded;
+      panel.classList.toggle('hidden', !shouldShow);
+      if (!shouldShow) return;
+
+      document.getElementById('scoreOutOf100').textContent = s.score100;
+      document.getElementById('scoreRaw').textContent = `${s.correct} / ${s.total}問 正解`;
+      document.getElementById('resultTotal').textContent = s.total;
+      document.getElementById('resultAnswered').textContent = s.answered;
+      document.getElementById('resultCorrect').textContent = s.correct;
+      document.getElementById('resultAccuracy').textContent = `${s.accuracy}%`;
+      document.getElementById('resultPassLine').textContent = `${state.passScore}点`;
+
+      const judgeBadge = document.getElementById('judgeBadge');
+      judgeBadge.textContent = s.passed ? '合格' : '不合格';
+      judgeBadge.className = `judge-badge ${s.passed ? 'judge-pass' : 'judge-fail'}`;
+
+      const notAnswered = Math.max(s.total - s.answered, 0);
+      const modeLabel = state.retestMode ? '再テスト' : (state.mode === 'test' ? 'テストモード' : '学習モード');
+      const wrongCount = Math.max(s.total - s.correct, 0);
+      document.getElementById('resultMessage').textContent = `${modeLabel}で ${s.total}問中 ${s.correct}問正解です。未解答は${notAnswered}問、100点換算で${s.score100}点、判定は${s.passed ? '合格' : '不合格'}です。${wrongCount ? `この下に、見直したい問題のくわしい解説が出ます。` : 'すべて正解です。'}`;
+    }
+
+    function renderQuestion(q) {
+      const store = currentAnswerStore();
+      const userAns = store[q.id] || [];
+      const showResult = state.mode === 'study' ? userAns.length > 0 : state.graded;
+      const isCorrect = equalSet(userAns, q.answer);
+      const typeLabel = q.type === 'single' ? '1つえらぶ' : 'いくつかえらぶ';
+
+      let resultClass = '';
+      let resultText = '';
+      if (showResult && userAns.length > 0) {
+        resultClass = isCorrect ? 'result-good' : 'result-bad';
+        resultText = isCorrect ? '正解' : 'まちがい';
+      }
+
+      const choicesHtml = q.choices.map((choice, idx) => {
+        const no = idx + 1;
+        const checked = userAns.includes(no);
+        let cls = 'choice';
+        if (showResult) {
+          if (q.answer.includes(no) && checked) cls += ' correct';
+          else if (!q.answer.includes(no) && checked) cls += ' incorrect';
+          else if (q.answer.includes(no) && !checked) cls += ' missed';
+        }
+        const inputType = q.type === 'single' ? 'radio' : 'checkbox';
+        return `
+          <label class="${cls}">
+            <input type="${inputType}" name="q_${q.id}" value="${no}" ${checked ? 'checked' : ''} onchange="window.appSelect(${q.id}, ${no}, this.checked)">
+            <div><strong>${no}.</strong> ${choice}</div>
+          </label>
+        `;
+      }).join('');
+
+      const answerBox = showResult ? `<div class="answer-box"><strong>答え：</strong>${answerText(q)} ${userAns.length ? `<span class="${resultClass}">（${resultText}）</span>` : ''}</div>` : '';
+      const explainVisible = (state.mode === 'study' && userAns.length > 0) || (state.graded && state.showAllExplain);
+      const explainBox = explainVisible ? `<div class="explain-box"><strong>解説：</strong>${q.explain}</div>` : '';
+
+      return `
+        <section class="card question-card">
+          <div class="q-header">
+            <div>
+              <div class="mini">Q${q.id} / ${q.cat}</div>
+              <h2 class="q-title">Q${q.id}. ${q.stem}</h2>
+              <p class="q-stem">${q.type === 'multi' ? '※ 正しいものをすべて選んでください。' : '※ 正しいものを1つ選んでください。'}</p>
+            </div>
+            <div class="badge">${typeLabel}</div>
+          </div>
+          <div class="choices">${choicesHtml}</div>
+          ${answerBox}
+          ${explainBox}
+        </section>
+      `;
+    }
+
+    function render() {
+      const list = filteredQuestions();
+      questionsEl.innerHTML = list.map(renderQuestion).join('') || `<div class="card">条件に合う問題がありません。</div>`;
+      const s = stats();
+      document.getElementById('totalCount').textContent = s.total;
+      document.getElementById('answeredCount').textContent = s.answered;
+      document.getElementById('correctCount').textContent = s.correct;
+      document.getElementById('accuracy').textContent = `${s.accuracy}%`;
+      showWrongBtn.textContent = state.showWrongOnly ? 'すべての問題を表示' : 'まちがえた問題だけ表示';
+      showWrongBtn.disabled = state.retestMode;
+      gradeBtn.textContent = state.retestMode ? '再テストを採点する' : (state.mode === 'study' ? 'いまの答えを集計する' : '答え合わせをする');
+      const baseWrongCount = state.retestMode ? currentWrongIdsFromActiveList().length : state.wrongIds.length;
+      retestBtn.disabled = baseWrongCount === 0;
+      retestBtn.textContent = state.retestMode ? `もう一度 間違えた問題を再テストする${baseWrongCount ? `（最大10問）` : ''}` : '間違えた問題を再テスト（最大10問）';
+      renderResultPanel(s);
+      renderWrongReview();
+    }
+
+    modeEl.addEventListener('change', e => {
+      state.mode = e.target.value;
+      state.retestMode = false;
+      state.retestIds = [];
+      state.retestAnswers = {};
+      state.graded = state.mode === 'study';
+      render();
+    });
+    passScoreEl.addEventListener('change', e => {
+      state.passScore = Number(e.target.value);
+      save();
+      render();
+    });
+    categoryEl.addEventListener('change', e => { state.category = e.target.value; render(); });
+    searchEl.addEventListener('input', e => { state.search = e.target.value; render(); });
+    showWrongBtn.addEventListener('click', () => { state.showWrongOnly = !state.showWrongOnly; render(); });
+    gradeBtn.addEventListener('click', gradeAll);
+    resetBtn.addEventListener('click', clearAnswers);
+    shuffleBtn.addEventListener('click', shuffleOrder);
+    toggleExplainBtn.addEventListener('click', () => { state.showAllExplain = !state.showAllExplain; render(); });
+
+    function startRetest() {
+      const sourceIds = state.retestMode ? currentWrongIdsFromActiveList() : state.wrongIds;
+      if (!sourceIds.length) {
+        alert('再テストする問題がありません。');
+        return;
+      }
+      const ids = [...sourceIds];
+      for (let i = ids.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [ids[i], ids[j]] = [ids[j], ids[i]];
+      }
+      state.retestMode = true;
+      state.retestIds = ids.slice(0, 10);
+      state.retestAnswers = {};
+      state.showWrongOnly = false;
+      state.search = '';
+      searchEl.value = '';
+      state.category = 'all';
+      categoryEl.value = 'all';
+      state.mode = 'test';
+      modeEl.value = 'test';
+      state.graded = false;
+      state.showAllExplain = false;
+      window.scrollTo({top: 0, behavior: 'smooth'});
+      render();
+    }
+
+    retestBtn.addEventListener('click', startRetest);
+
+    window.appSelect = onSelect;
+    initCategories();
+    render();
+  </script>
+</body>
+</html>
